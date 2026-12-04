@@ -4,6 +4,12 @@ Copy this to `~/.claude/instagram/voice.md` and fill it in. Every skill in the
 pack reads it. Ten minutes here is the difference between scripts you shoot and
 scripts you rewrite.
 
+Running more than one account, say a personal page and a business page? Use
+`/ig-account` instead. It gives each account its own folder and starts it from
+`skills/ig-account/voice-personal.md` or `voice-business.md`, which ask for the
+things this one does not: which other accounts you run and how they relate,
+who buys, and what counts as a lead.
+
 If you would rather not fill it in by hand, send Claude three of your own reels
 or captions and say "write my voice.md from these". That works better than
 guessing at the answers.
@@ -12,6 +18,11 @@ This file matters more on Instagram than anywhere else, because you have to say
 the words out loud. A line you would never say is not a draft, it is a retake.
 
 ---
+
+## This account
+
+- **Account type:** (personal / business)
+- **Other accounts I run:** (leave empty if this is the only one)
 
 ## Who I am
 

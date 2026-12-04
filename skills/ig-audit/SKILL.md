@@ -14,6 +14,17 @@ The only honest source of what works for an account is that account. Every
 rule in every Instagram guide, including the ones in this pack, is a prior.
 The user's own last 30 posts are the evidence.
 
+## Which account
+
+Every file this skill reads or writes lives in the **account folder**. If the
+user runs one Instagram account, that is `~/.claude/instagram/`. If they run
+more than one (`/ig-account` sets that up), it is
+`~/.claude/instagram/accounts/<name>/`, picked in this order: the account named
+in the request, then the name in `~/.claude/instagram/active`, then the only
+folder in `accounts/`. If there are several and none is active, ask which.
+Read `voice.md` in the account folder before writing anything, and with more
+than one account, open the output with `ACCOUNT  <name> (@handle)`.
+
 ## Input
 
 Ask for whichever the user has:
@@ -24,8 +35,10 @@ Ask for whichever the user has:
   screenshot is worth more than the rest combined.
 - Or just the posts and their view counts, which is enough for a first pass.
 
-Also read `~/.claude/instagram/log.md` if it exists, since it records which
-hook formula each post used.
+Also read `log.md` in the account folder if it exists, since it records which
+hook formula each post used. Audit one account at a time: a business page and
+a personal page have different baselines, and mixing them makes every outlier
+multiple wrong.
 
 ## What to actually measure
 

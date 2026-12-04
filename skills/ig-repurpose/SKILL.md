@@ -13,6 +13,17 @@ description: >-
 One good long asset contains four to six posts. Most people extract one and
 throw the rest away.
 
+## Which account
+
+Every file this skill reads or writes lives in the **account folder**. If the
+user runs one Instagram account, that is `~/.claude/instagram/`. If they run
+more than one (`/ig-account` sets that up), it is
+`~/.claude/instagram/accounts/<name>/`, picked in this order: the account named
+in the request, then the name in `~/.claude/instagram/active`, then the only
+folder in `accounts/`. If there are several and none is active, ask which.
+Read `voice.md` in the account folder before writing anything, and with more
+than one account, open the output with `ACCOUNT  <name> (@handle)`.
+
 ## Input
 
 A transcript, an article, a newsletter, a script, a call summary, a livestream.
@@ -21,6 +32,17 @@ otherwise ask them to paste. Read the whole thing before extracting anything.
 
 If the source is a video the user owns, ask for the file too. A Reel built on
 their own footage beats one built on their own words read again.
+
+### From one account to another
+
+"Repurpose this business reel for my personal account" is a different job from
+reposting it. The source's account folder is where it came from; the
+**target's** account folder is where the voice, the swipe file and the log come
+from. Read the target's `voice.md`, keep the true thing at the centre, and
+change the angle to what the target audience wants from it: the business
+account's how-to becomes the personal account's story of the job where it went
+wrong, and the reverse. Do not carry proof across unless the target's `voice.md`
+lists it too, and do not suggest posting the same file on both grids.
 
 ## Extract, do not summarise
 

@@ -14,6 +14,17 @@ Instagram DMs are the only place on the platform where money actually changes
 hands, and they are also where most accounts burn the goodwill their content
 earned. The difference is entirely about who moved first.
 
+## Which account
+
+Every file this skill reads or writes lives in the **account folder**. If the
+user runs one Instagram account, that is `~/.claude/instagram/`. If they run
+more than one (`/ig-account` sets that up), it is
+`~/.claude/instagram/accounts/<name>/`, picked in this order: the account named
+in the request, then the name in `~/.claude/instagram/active`, then the only
+folder in `accounts/`. If there are several and none is active, ask which.
+Read `voice.md` in the account folder before writing anything, and with more
+than one account, open the output with `ACCOUNT  <name> (@handle)`.
+
 ## The three kinds of DM, and only three are worth writing
 
 **1. The reply to a hand raised.** They commented the keyword, answered the

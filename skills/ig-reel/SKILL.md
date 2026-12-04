@@ -22,10 +22,21 @@ python3 hookscore.py --hook "one line"      # score a single one
 python3 beats.py script.txt --target 30     # timed beat sheet before you shoot
 ```
 
+## Which account
+
+Every file this skill reads or writes lives in the **account folder**. If the
+user runs one Instagram account, that is `~/.claude/instagram/`. If they run
+more than one (`/ig-account` sets that up), it is
+`~/.claude/instagram/accounts/<name>/`, picked in this order: the account named
+in the request, then the name in `~/.claude/instagram/active`, then the only
+folder in `accounts/`. If there are several and none is active, ask which.
+Read `voice.md` in the account folder before writing anything, and with more
+than one account, open the output with `ACCOUNT  <name> (@handle)`.
+
 ## Before you write
 
-1. Read `~/.claude/instagram/voice.md` if it exists. That is the user's voice
-   profile: how they talk on camera, what they never say, who they are talking
+1. Read `voice.md` in the account folder if it exists. That is the user's
+   voice profile for this account: how they talk on camera, what they never say, who they are talking
    to. If it does not exist, ask for **three of their own reels**, transcribe or
    read them, infer the voice, and write the file. A script in the wrong voice
    is unusable, because they have to say it out loud.
@@ -36,7 +47,7 @@ python3 beats.py script.txt --target 30     # timed beat sheet before you shoot
 3. If the idea is thin, do not pad it. Ask one batched question: what happened,
    to whom, and what did it cost or return. A Reel needs one specific true
    thing. Get it before writing.
-4. If `~/.claude/instagram/swipe.md` exists, read it. `/ig-viral` writes that
+4. If `swipe.md` exists in the account folder, read it. `/ig-viral` writes that
    file, and it is the user's own evidence about which formulas are working in
    their niche right now. It beats the defaults in this file.
 
@@ -93,7 +104,7 @@ Reply "yes" to log it, or tell me what to change.
 ```
 
 **7. Never publish.** This skill produces a script. The user shoots it and
-posts it. On "yes", append to `~/.claude/instagram/log.md` with the date, the
+posts it. On "yes", append to `log.md` in the account folder with the date, the
 hook formula used and the first line, so `/ig-audit` has a history later.
 
 ## On-screen text is a separate script

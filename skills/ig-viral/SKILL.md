@@ -18,8 +18,19 @@ looks. Run it monthly, not daily. Formulas last a season.
 One tool lives in this folder and it runs:
 
 ```bash
-python3 swipe.py captured.tsv --out ~/.claude/instagram/swipe.md
+python3 swipe.py captured.tsv --out <account folder>/swipe.md
 ```
+
+## Which account
+
+Every file this skill reads or writes lives in the **account folder**. If the
+user runs one Instagram account, that is `~/.claude/instagram/`. If they run
+more than one (`/ig-account` sets that up), it is
+`~/.claude/instagram/accounts/<name>/`, picked in this order: the account named
+in the request, then the name in `~/.claude/instagram/active`, then the only
+folder in `accounts/`. If there are several and none is active, ask which.
+Read `voice.md` in the account folder before writing anything, and with more
+than one account, open the output with `ACCOUNT  <name> (@handle)`.
 
 ## The one idea that makes this worth doing
 
@@ -112,7 +123,7 @@ account	followers	median	views	hook
 ```
 
 ```bash
-python3 swipe.py captured.tsv --out ~/.claude/instagram/swipe.md
+python3 swipe.py captured.tsv --out <account folder>/swipe.md
 ```
 
 It computes the outlier multiple, names the hook formula using the same 26
@@ -171,7 +182,8 @@ YOUR VERSION
   ...
 ```
 
-Write the swipe file to `~/.claude/instagram/swipe.md`. `/ig-reel` and
+Write the swipe file to `swipe.md` in the account folder. Each account gets
+its own: a business niche and a personal niche are different evidence. `/ig-reel` and
 `/ig-plan` both read it, which is the point: after this runs once, the rest of
 the pack is working from the user's own evidence instead of from defaults.
 

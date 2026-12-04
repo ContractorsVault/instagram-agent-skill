@@ -1,6 +1,7 @@
 # The Instagram agent skill
 
-Thirteen Claude skills that run an Instagram account. Free, MIT, no signup, no
+Fourteen Claude skills that run an Instagram account, or several: a personal
+page and a business page each get their own voice, swipe file and history. Free, MIT, no signup, no
 API key, nothing to connect.
 
 One of them writes your Reels off 26 hook formulas and scores the hook before
@@ -43,7 +44,7 @@ Or as a plugin:
 
 Project-local instead of global: copy the same folders into your repo's
 `.claude/skills/`. No Claude Code at all? Paste any single `SKILL.md` at the top
-of a chat and it runs as a mode. You lose the five Python tools, which is most
+of a chat and it runs as a mode. You lose the Python tools, which is most
 of the point of `/ig-reel` and `/ig-human`, but the rest works.
 
 Then spend ten minutes on `templates/voice.md`. Copy it to
@@ -52,7 +53,48 @@ reels and say "write my voice.md from these". Every skill reads that file. It
 matters more here than on other platforms, because you have to say the words
 out loud.
 
-## The thirteen
+## Two accounts: personal and business
+
+Run `/ig-account` and say "I run a personal account and a business account".
+It gives each account its own folder, so the business page never writes in
+the personal voice, borrows the personal swipe file, or logs to the personal
+history:
+
+```
+~/.claude/instagram/
+    active                    the account the skills use by default
+    accounts/
+        personal/             voice.md  swipe.md  plan.md  log.md
+        business/             voice.md  swipe.md  plan.md  log.md
+```
+
+```bash
+python3 account.py migrate personal                  # adopt an existing setup
+python3 account.py new business --type business      # second account
+python3 account.py use business                      # switch the default
+python3 account.py list                              # * marks the active one
+```
+
+The business voice template asks for things a personal one does not: who
+buys, who is on camera, claims the business cannot make, what counts as a lead.
+
+Then either switch, or name the account in the request and leave the default
+alone:
+
+```
+/ig-reel for business: why most contractors lose money on change orders
+/ig-caption on my personal account, for this photo from the job site
+```
+
+Every draft opens with `ACCOUNT  business (@handle)` so the wrong voice gets
+caught before you shoot it. `/ig-plan` reads the other account's plan so the
+same idea does not go out on both on the same day, and `/ig-repurpose` can turn
+a business reel into a personal one, rewritten rather than reposted.
+
+With one account none of this changes anything. No `accounts/` folder means
+the pack works exactly as before, from `~/.claude/instagram/`.
+
+## The fourteen
 
 | command | what it does |
 | --- | --- |
@@ -69,8 +111,9 @@ out loud.
 | `/ig-dm` | The keyword delivery, the first message, the collab pitch, and the two follow-ups. Two. |
 | `/ig-repurpose` | One video, podcast or newsletter into a week of reels and carousels that each stand alone. |
 | `/ig-audit` | Post-mortem on what you already posted. Ranks by outlier multiple and sends per reach, not views. |
+| `/ig-account` | More than one account. Personal and business each get their own voice, swipe file, plan and log, and you switch between them. |
 
-## The five tools that actually run
+## The tools that actually run
 
 No dependencies, no network, nothing uploaded. They run on your machine, on
 your text.
@@ -323,6 +366,8 @@ skills/ig-human/humanize.py        the three cleaning passes
 skills/ig-human/detect.py          the five-check panel
 skills/ig-viral/swipe.py           outlier ranking and formula classification
 skills/ig-profile/rubric.json      the 100-point profile score
+skills/ig-account/account.py       create, switch and list accounts
+skills/ig-account/voice-*.md       personal and business voice templates
 templates/voice.md                 your voice profile. Fill this in first.
 ```
 

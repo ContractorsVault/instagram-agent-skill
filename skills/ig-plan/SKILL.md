@@ -12,9 +12,20 @@ description: >-
 The control room. Everything else in this pack executes; this decides what gets
 executed. Run it once a week, on the same day.
 
+## Which account
+
+Every file this skill reads or writes lives in the **account folder**. If the
+user runs one Instagram account, that is `~/.claude/instagram/`. If they run
+more than one (`/ig-account` sets that up), it is
+`~/.claude/instagram/accounts/<name>/`, picked in this order: the account named
+in the request, then the name in `~/.claude/instagram/active`, then the only
+folder in `accounts/`. If there are several and none is active, ask which.
+Read `voice.md` in the account folder before writing anything, and with more
+than one account, open the output with `ACCOUNT  <name> (@handle)`.
+
 ## Input
 
-If `~/.claude/instagram/voice.md`, `swipe.md` and `log.md` exist, read them.
+If `voice.md`, `swipe.md` and `log.md` exist in the account folder, read them.
 The swipe file is the user's own evidence from `/ig-viral` about which formulas
 are landing in their niche right now, and it outranks anything in this file.
 The log stops the plan repeating a theme from the last fortnight.
@@ -26,6 +37,25 @@ If they do not exist, ask for four things and write them down:
 3. What actually happened this week: a client call, a number, a mistake, a
    thing they built, an argument they had. This is where posts come from.
 4. Ten accounts worth being visible to.
+
+### When the user runs more than one account
+
+Plan one account per run. Then read the other accounts' `plan.md` and `log.md`
+in `~/.claude/instagram/accounts/` and check the week against them:
+
+- **No same idea on the same day.** If the personal plan has the change-order
+  story on Tuesday, the business plan does not get the change-order how-to on
+  Tuesday too. Move one, or make one the setup and the other the payoff.
+- **Different jobs.** Each account's `voice.md` says how it relates to the
+  others. Plan to that: the business account is usually the how-to and the
+  proof, the personal one the story and the opinion.
+- **Cross-posts only where allowed.** If **Cross-promotion** in either
+  `voice.md` allows it, mark the one or two posts worth sharing to the other
+  account's stories, as `XPOST -> personal (story)`. Never the same reel on
+  both grids: recommendations favour the original, so the copy mostly
+  competes with it.
+- **Engagement lists do not overlap** unless the user says so. Two accounts
+  from the same person commenting on the same post looks like a pod.
 
 ## What to post
 
@@ -95,6 +125,6 @@ ENGAGE  (5 reach / 3 peers / 2 buyers)
 Say "write Tuesday" and I will draft it.
 ```
 
-Write the plan to `~/.claude/instagram/plan.md` so the other skills can read
-it. Nothing is scheduled or posted anywhere. This is a plan and the user runs
+Write the plan to `plan.md` in the account folder so the other skills can
+read it. Nothing is scheduled or posted anywhere. This is a plan and the user runs
 it.
